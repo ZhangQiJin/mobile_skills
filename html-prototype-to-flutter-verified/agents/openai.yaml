@@ -1,0 +1,8 @@
+interface:
+  display_name: "HTML Prototype to Flutter Verified"
+  short_description: "High-fidelity Flutter Web parity with evidence"
+  default_prompt: "Use $html-prototype-to-flutter-verified to rebuild this HTML prototype in Flutter, replay its states in the browser, and produce an evidence-backed parity report."
+  brand_color: "#0E7490"
+
+policy:
+  allow_implicit_invocation: true

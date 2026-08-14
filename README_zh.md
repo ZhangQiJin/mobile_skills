@@ -24,6 +24,8 @@
 .
 ├── README.md
 ├── README_zh.md
+├── html-prototype-to-flutter/
+├── html-prototype-to-flutter-verified/
 └── mobile-native-reverse-ui-analysis/
     ├── SKILL.md
     ├── README.md
@@ -124,6 +126,36 @@ skill 会按 12 个维度输出：
 - Android 最终生成提示词
 
 如果用户指定单平台，则只输出对应平台。
+
+## HTML Prototype 到 Flutter
+
+本仓库现在包含两个互补的 HTML 原型到 Flutter skill：
+
+- `html-prototype-to-flutter`：基础流程，负责解析 HTML/CSS/JavaScript/资源、整理交互状态、采集参考图、实现 Flutter，并生成还原报告。
+- `html-prototype-to-flutter-verified`：推荐的证据化流程，面向 Flutter Web 增加 Web/Flutter 双目标场景、确定性浏览器回放、截图集合完整性检查、运行环境记录、图片归一化比较和差异归因。
+
+安装到 Codex 或其他 agent 运行环境：
+
+```bash
+git clone https://github.com/ZhangQiJin/mobile_skills.git /tmp/mobile_skills
+mkdir -p ~/.codex/skills
+cp -R /tmp/mobile_skills/html-prototype-to-flutter ~/.codex/skills/
+cp -R /tmp/mobile_skills/html-prototype-to-flutter-verified ~/.codex/skills/
+```
+
+普通还原任务使用基础 skill：
+
+```text
+请使用 $html-prototype-to-flutter，把这个可运行 HTML 原型还原成 Flutter，并验证核心交互状态。
+```
+
+需要高保真和可复现证据时使用 verified skill：
+
+```text
+请使用 $html-prototype-to-flutter-verified，把这个 HTML 原型还原成 Flutter Web，在浏览器中逐场景回放，并生成截图差异报告。
+```
+
+verified 流程只使用浏览器验证，不要求原生模拟器。完整流程和脚本请查看对应 skill 的 `SKILL.md`。
 
 ## 推荐工作流
 
