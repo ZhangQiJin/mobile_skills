@@ -26,6 +26,8 @@ Demo recording:
 .
 ├── README.md
 ├── README_zh.md
+├── html-prototype-to-flutter/
+├── html-prototype-to-flutter-verified/
 └── mobile-native-reverse-ui-analysis/
     ├── SKILL.md
     ├── README.md
@@ -126,6 +128,36 @@ It then outputs:
 - Android final generation prompt
 
 If the user asks for only one platform, output only that platform.
+
+## HTML Prototype to Flutter
+
+This repository includes two complementary skills for rebuilding runnable HTML prototypes as Flutter UI:
+
+- `html-prototype-to-flutter`: the baseline workflow for parsing HTML/CSS/JavaScript/assets, mapping interaction states, capturing references, implementing Flutter, and generating a parity report.
+- `html-prototype-to-flutter-verified`: the recommended evidence-focused workflow for Flutter Web. It adds paired web/Flutter targets, deterministic browser replay, exact screenshot-set validation, runtime metadata, normalized image comparison, and residual-difference triage.
+
+Install both skills for Codex or another agent runtime:
+
+```bash
+git clone https://github.com/ZhangQiJin/mobile_skills.git /tmp/mobile_skills
+mkdir -p ~/.codex/skills
+cp -R /tmp/mobile_skills/html-prototype-to-flutter ~/.codex/skills/
+cp -R /tmp/mobile_skills/html-prototype-to-flutter-verified ~/.codex/skills/
+```
+
+Use the baseline skill for a straightforward rebuild:
+
+```text
+Use $html-prototype-to-flutter to rebuild this runnable HTML prototype in Flutter and verify its core states.
+```
+
+Use the verified skill when visual parity and reproducible evidence matter:
+
+```text
+Use $html-prototype-to-flutter-verified to rebuild this HTML prototype in Flutter Web, replay every scenario in the browser, and produce a screenshot parity report.
+```
+
+The verified workflow is browser-based and does not require a native simulator. See each skill's `SKILL.md` for the complete workflow and bundled scripts.
 
 ## Recommended Workflow
 
